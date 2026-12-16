@@ -2,8 +2,6 @@ services:
   db:
     image: postgres:17-alpine
     environment:
-      CINEMATCH_VERSION: ${CINEMATCH_VERSION:-unknown}
-      CINEMATCH_COMMIT_SHA: ${CINEMATCH_COMMIT_SHA:-unknown}
       POSTGRES_DB: ${DB_NAME:-cinematch}
       POSTGRES_USER: ${DB_USER:-cinematch}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a local DB_PASSWORD in .env}
@@ -19,6 +17,8 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      CINEMATCH_VERSION: ${CINEMATCH_VERSION:-unknown}
+      CINEMATCH_COMMIT_SHA: ${CINEMATCH_COMMIT_SHA:-unknown}
       DB_HOST: db
       DB_PORT: 5432
       DB_NAME: ${DB_NAME:-cinematch}
